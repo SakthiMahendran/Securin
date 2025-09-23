@@ -11,7 +11,6 @@ import sys
 from typing import Dict, Any, List
 import logging
 
-# Set up logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
@@ -27,7 +26,6 @@ class RecipeDataLoader:
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
         
-        # Create recipes table with proper schema
         cursor.execute('''
             CREATE TABLE IF NOT EXISTS recipes (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -43,7 +41,6 @@ class RecipeDataLoader:
             )
         ''')
         
-        # Create indexes for better performance
         cursor.execute('CREATE INDEX IF NOT EXISTS idx_cuisine ON recipes(cuisine)')
         cursor.execute('CREATE INDEX IF NOT EXISTS idx_title ON recipes(title)')
         cursor.execute('CREATE INDEX IF NOT EXISTS idx_rating ON recipes(rating)')
@@ -58,7 +55,7 @@ class RecipeDataLoader:
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
         cursor.execute('DELETE FROM recipes')
-        cursor.execute('DELETE FROM sqlite_sequence WHERE name="recipes"')  # Reset auto-increment
+        cursor.execute('DELETE FROM sqlite_sequence WHERE name="recipes"') 
         conn.commit()
         conn.close()
         logger.info("Database cleared")
@@ -67,16 +64,13 @@ class RecipeDataLoader:
         """Normalize and validate recipe data"""
         normalized = {}
         
-        # Handle cuisine
         normalized['cuisine'] = recipe.get('cuisine', '').strip() if recipe.get('cuisine') else None
         
-        # Handle title - required field
         title = recipe.get('title', '').strip()
         if not title:
             raise ValueError("Recipe title is required")
         normalized['title'] = title
         
-        # Handle rating
         rating = recipe.get('rating')
         if rating is not None:
             try:
@@ -87,7 +81,6 @@ class RecipeDataLoader:
         else:
             normalized['rating'] = None
         
-        # Handle times
         for time_field in ['prep_time', 'cook_time', 'total_time']:
             time_val = recipe.get(time_field)
             if time_val is not None:
@@ -98,17 +91,14 @@ class RecipeDataLoader:
             else:
                 normalized[time_field] = None
         
-        # Handle description
         normalized['description'] = recipe.get('description', '').strip() if recipe.get('description') else None
         
-        # Handle nutrients - keep as JSON string
         nutrients = recipe.get('nutrients')
         if nutrients and isinstance(nutrients, dict):
             normalized['nutrients'] = json.dumps(nutrients)
         else:
             normalized['nutrients'] = None
         
-        # Handle serves
         normalized['serves'] = recipe.get('serves', '').strip() if recipe.get('serves') else None
         
         return normalized
@@ -139,7 +129,6 @@ class RecipeDataLoader:
                     normalized['serves']
                 ))
                 
-                # Process batch when it reaches batch_size
                 if len(batch) >= batch_size:
                     try:
                         cursor.executemany(insert_sql, batch)
@@ -149,7 +138,6 @@ class RecipeDataLoader:
                         batch = []
                     except sqlite3.Error as e:
                         logger.error(f"Batch insert failed: {e}")
-                        # Try inserting one by one to identify problematic records
                         for record in batch:
                             try:
                                 cursor.execute(insert_sql, record)
@@ -169,7 +157,6 @@ class RecipeDataLoader:
                 })
                 continue
         
-        # Insert remaining records in batch
         if batch:
             try:
                 cursor.executemany(insert_sql, batch)
@@ -178,7 +165,6 @@ class RecipeDataLoader:
                 logger.info(f"Inserted final batch of {len(batch)} records. Total: {self.success_count}")
             except sqlite3.Error as e:
                 logger.error(f"Final batch insert failed: {e}")
-                # Try inserting one by one
                 for record in batch:
                     try:
                         cursor.execute(insert_sql, record)

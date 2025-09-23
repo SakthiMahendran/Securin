@@ -15,9 +15,7 @@ def find_json_files():
     """Find all JSON files that might contain recipe data"""
     json_files = []
     
-    # Search in current directory and subdirectories
     for root, dirs, files in os.walk('.'):
-        # Skip venv directory
         if 'venv' in root:
             continue
         for file in files:
@@ -69,21 +67,18 @@ def analyze_db_schema():
         conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
         
-        # Get table schema
         cursor.execute("PRAGMA table_info(recipes)")
         schema = cursor.fetchall()
         print("\nDatabase Schema:")
         for col in schema:
             print(f"  {col[1]} ({col[2]})")
         
-        # Get sample records
         cursor.execute("SELECT * FROM recipes LIMIT 3")
         samples = cursor.fetchall()
         print(f"\nSample records (first 3):")
         for i, record in enumerate(samples, 1):
             print(f"  Record {i}: ID={record[0]}, Title='{record[2][:50]}...' if len > 50")
         
-        # Check for NULL or empty values that might indicate data loss
         cursor.execute("SELECT COUNT(*) FROM recipes WHERE title IS NULL OR title = ''")
         null_titles = cursor.fetchone()[0]
         
@@ -102,12 +97,10 @@ def main():
     print("=== Recipe Data Analysis ===")
     print(f"Expected records: 8451")
     
-    # Count database records
     db_count = count_db_records()
     print(f"Database records: {db_count}")
     print(f"Missing records: {8451 - db_count}")
     
-    # Find and analyze JSON files
     print(f"\nSearching for JSON files...")
     json_files = find_json_files()
     
@@ -123,7 +116,6 @@ def main():
     else:
         print("No JSON files found in current directory")
     
-    # Analyze database
     analyze_db_schema()
     
     print(f"\n=== Analysis Complete ===")
