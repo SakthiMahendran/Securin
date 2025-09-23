@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CulinaryHub Pro - Your Culinary Journey Starts Here</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&family=Satisfy:wght@400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="chef-hat">
+                <i class="fas fa-chef-hat"></i>
+            </div>
+            <h2>CulinaryHub Pro</h2>
+            <div class="loading-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>CulinaryHub</h1>
+                    <span>Pro</span>
+                </div>
+            </div>
+            
+            <nav class="nav">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#recipes" class="nav-link">Recipes</a>
+                <a href="#categories" class="nav-link">Categories</a>
+                <a href="#about" class="nav-link">About</a>
+            </nav>
+
+            <div class="header-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalRecipes">8,244</div>
+                    <div class="stat-label">Recipes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="avgRating">4.48</div>
+                    <div class="stat-label">Avg Rating</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-background">
+            <div class="floating-elements">
+                <div class="floating-icon"><i class="fas fa-cookie-bite"></i></div>
+                <div class="floating-icon"><i class="fas fa-pizza-slice"></i></div>
+                <div class="floating-icon"><i class="fas fa-ice-cream"></i></div>
+                <div class="floating-icon"><i class="fas fa-birthday-cake"></i></div>
+                <div class="floating-icon"><i class="fas fa-apple-alt"></i></div>
+                <div class="floating-icon"><i class="fas fa-carrot"></i></div>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Discover Your Next
+                    <span class="gradient-text">Culinary Adventure</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Explore thousands of delicious recipes with our advanced search and beautiful interface
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSearch()">
+                        <i class="fas fa-search"></i>
+                        Start Exploring
+                    </button>
+                    <button class="btn btn-secondary" onclick="showRandomRecipe()">
+                        <i class="fas fa-random"></i>
+                        Surprise Me
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section" id="recipes">
+        <div class="container">
+            <div class="section-header">
+                <h2>Find Your Perfect Recipe</h2>
+                <p>Use our advanced filters to discover recipes that match your taste and preferences</p>
+            </div>
+
+            <!-- Search Form -->
+            <div class="search-form">
+                <div class="search-row">
+                    <div class="search-field">
+                        <label for="searchQuery">
+                            <i class="fas fa-search"></i>
+                            Recipe Name
+                        </label>
+                        <input type="text" id="searchQuery" placeholder="e.g., chocolate cake, pasta, smoothie">
+                    </div>
+                    
+                    <div class="search-field">
+                        <label for="categoryFilter">
+                            <i class="fas fa-tags"></i>
+                            Category
+                        </label>
+                        <select id="categoryFilter">
+                            <option value="">All Categories</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="search-row">
+                    <div class="search-field">
+                        <label for="ratingFilter">
+                            <i class="fas fa-star"></i>
+                            Minimum Rating
+                        </label>
+                        <select id="ratingFilter">
+                            <option value="">Any Rating</option>
+                            <option value=">=4.5">4.5+ Stars</option>
+                            <option value=">=4.0">4.0+ Stars</option>
+                            <option value=">=3.5">3.5+ Stars</option>
+                            <option value=">=3.0">3.0+ Stars</option>
+                        </select>
+                    </div>
+                    
+                    <div class="search-field">
+                        <label for="timeFilter">
+                            <i class="fas fa-clock"></i>
+                            Max Cooking Time
+                        </label>
+                        <select id="timeFilter">
+                            <option value="">Any Time</option>
+                            <option value="15">15 minutes or less</option>
+                            <option value="30">30 minutes or less</option>
+                            <option value="60">1 hour or less</option>
+                            <option value="120">2 hours or less</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="search-row">
+                    <div class="search-field">
+                        <label for="caloriesFilter">
+                            <i class="fas fa-fire"></i>
+                            Max Calories
+                        </label>
+                        <select id="caloriesFilter">
+                            <option value="">Any Calories</option>
+                            <option value="200">200 or less</option>
+                            <option value="300">300 or less</option>
+                            <option value="400">400 or less</option>
+                            <option value="500">500 or less</option>
+                        </select>
+                    </div>
+                    
+                    <div class="search-field">
+                        <label for="resultsPerPage">
+                            <i class="fas fa-list"></i>
+                            Results per page
+                        </label>
+                        <select id="resultsPerPage">
+                            <option value="12">12 results</option>
+                            <option value="24">24 results</option>
+                            <option value="36">36 results</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="search-actions">
+                    <button type="button" id="searchBtn" class="btn btn-primary">
+                        <i class="fas fa-search"></i>
+                        Search Recipes
+                    </button>
+                    <button type="button" id="clearBtn" class="btn btn-secondary">
+                        <i class="fas fa-times"></i>
+                        Clear Filters
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2>Browse by Category</h2>
+                <p>Explore our carefully organized recipe collections</p>
+            </div>
+            
+            <div class="categories-grid" id="categoriesGrid">
+                <!-- Categories will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section" id="resultsSection" style="display: none;">
+        <div class="container">
+            <div class="results-header">
+                <h3 id="resultsTitle">Search Results</h3>
+                <div class="results-info">
+                    <span id="resultsCount">0 recipes found</span>
+                    <span id="searchTime"></span>
+                </div>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" class="loading-recipes" style="display: none;">
+                <div class="loading-spinner"></div>
+                <p>Searching delicious recipes...</p>
+            </div>
+
+            <!-- Pagination Top -->
+            <div id="paginationTop" class="pagination-container"></div>
+
+            <!-- Recipe Grid -->
+            <div id="recipeGrid" class="recipe-grid"></div>
+
+            <!-- Pagination Bottom -->
+            <div id="paginationBottom" class="pagination-container"></div>
+        </div>
+    </section>
+
+    <!-- No Results -->
+    <div id="noResults" class="no-results" style="display: none;">
+        <div class="no-results-content">
+            <div class="no-results-icon">
+                <i class="fas fa-search"></i>
+            </div>
+            <h3>No recipes found</h3>
+            <p>Try adjusting your search filters or search terms</p>
+            <button type="button" id="showAllBtn" class="btn btn-primary">
+                <i class="fas fa-list"></i>
+                Show All Recipes
+            </button>
+        </div>
+    </div>
+
+    <!-- Recipe Detail Modal -->
+    <div id="recipeModal" class="modal" style="display: none;">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle"></h2>
+                <button type="button" id="closeModal" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="recipe-details">
+                    <div class="recipe-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-star"></i>
+                            <span id="modalRating"></span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span id="modalTime"></span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-users"></i>
+                            <span id="modalServes"></span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-tags"></i>
+                            <span id="modalCategory"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="recipe-description">
+                        <h4>Description</h4>
+                        <p id="modalDescription"></p>
+                    </div>
+
+                    <div class="recipe-times" id="modalTimes">
+                        <h4>Cooking Times</h4>
+                        <div class="time-breakdown">
+                            <div class="time-item">
+                                <span class="time-label">Prep Time:</span>
+                                <span id="modalPrepTime"></span>
+                            </div>
+                            <div class="time-item">
+                                <span class="time-label">Cook Time:</span>
+                                <span id="modalCookTime"></span>
+                            </div>
+                            <div class="time-item">
+                                <span class="time-label">Total Time:</span>
+                                <span id="modalTotalTime"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recipe-nutrition" id="modalNutrition">
+                        <h4>Nutrition Information</h4>
+                        <div class="nutrition-grid" id="nutritionGrid"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h3>CulinaryHub Pro</h3>
+                        </div>
+                    </div>
+                    <p>Your ultimate destination for discovering amazing recipes and culinary inspiration.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#recipes">Recipes</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="http://localhost:8000/docs" target="_blank">API Docs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul id="footerCategories">
+                        <!-- Will be populated dynamically -->
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 CulinaryHub Pro. Built with FastAPI, SQLite, and modern web technologies.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
