@@ -81,3 +81,17 @@ task: <Task pending name='Task-25' coro=<BaseSelectorEventLoop._accept_connectio
 2025-09-23 14:52:38,973 - CulinaryHub-Pro - INFO - RESPONSE GET /api/recipes - Status: 200 - Time: 0.082s
 2025-09-23 14:52:50,156 - CulinaryHub-Pro - INFO - REQUEST GET /api/recipes/search - Client: 127.0.0.1
 2025-09-23 14:52:52,024 - CulinaryHub-Pro - INFO - RESPONSE GET /api/recipes/search - Status: 200 - Time: 2.103s
+2025-09-23 14:53:24,219 - CulinaryHub-Pro - INFO - REQUEST GET /api/stats - Client: 127.0.0.1
+2025-09-23 14:53:24,273 - CulinaryHub-Pro - INFO - RESPONSE GET /api/stats - Status: 200 - Time: 0.054s
+2025-09-23 14:53:24,285 - CulinaryHub-Pro - INFO - REQUEST GET /api/categories - Client: 127.0.0.1
+2025-09-23 14:53:24,298 - CulinaryHub-Pro - INFO - RESPONSE GET /api/categories - Status: 200 - Time: 0.012s
+2025-09-23 14:53:24,314 - CulinaryHub-Pro - INFO - REQUEST GET /api/recipes - Client: 127.0.0.1
+2025-09-23 14:53:24,337 - CulinaryHub-Pro - INFO - RESPONSE GET /api/recipes - Status: 200 - Time: 0.024s
+2025-09-23 14:53:42,966 - CulinaryHub-Pro - INFO - REQUEST GET /api/stats - Client: 127.0.0.1
+2025-09-23 14:53:42,992 - CulinaryHub-Pro - INFO - RESPONSE GET /api/stats - Status: 200 - Time: 0.026s
+2025-09-23 14:53:43,015 - CulinaryHub-Pro - INFO - REQUEST GET /api/categories - Client: 127.0.0.1
+2025-09-23 14:53:43,031 - CulinaryHub-Pro - INFO - RESPONSE GET /api/categories - Status: 200 - Time: 0.016s
+2025-09-23 14:53:43,050 - CulinaryHub-Pro - INFO - REQUEST GET /api/recipes - Client: 127.0.0.1
+2025-09-23 14:53:43,084 - CulinaryHub-Pro - INFO - RESPONSE GET /api/recipes - Status: 200 - Time: 0.034s
+2025-09-23 14:56:40,312 - CulinaryHub-Pro - INFO - REQUEST GET /api/recipes/search - Client: 127.0.0.1
+2025-09-23 14:56:40,526 - CulinaryHub-Pro - INFO - RESPONSE GET /api/recipes/search - Status: 200 - Time: 0.212s
